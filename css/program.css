@@ -1,0 +1,38 @@
+.pg { display: grid; gap: 16px; }
+.pg-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 6px 4px 12px; margin: 0 -4px; }
+.pg-strip { display: flex; gap: 8px; min-width: max-content; }
+.pg-day {
+  flex: 1 0 68px; width: 68px; min-height: 88px; padding: 8px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 3px solid var(--black); border-radius: var(--radius); cursor: pointer;
+  font-family: var(--font); background: var(--slip); color: var(--black);
+}
+.pg-num { font-family: var(--display); font-weight: 700; font-size: 36px; line-height: 1; }
+.pg-wd { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
+.pg-day.pg-open, .pg-day.pg-close { background: var(--black); color: var(--paper); }
+.pg-day.pg-open .pg-num, .pg-day.pg-close .pg-num { color: var(--yellow); }
+.pg-day.pg-payday { background: var(--red); }
+.pg-day.pg-payday .pg-num { color: var(--black); }
+.pg-day.pg-weekday { background: var(--slip); }
+.pg-day[aria-pressed="true"] { outline: 4px solid var(--blue); outline-offset: 2px; transform: translateY(-4px); box-shadow: 0 6px 0 var(--yellow); }
+.pg-day:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+
+.pg-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.pg-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.pg-sw { width: 18px; height: 18px; border: 2px solid var(--black); display: inline-block; }
+.pg-sw.pg-open { background: var(--black); }
+.pg-sw.pg-payday { background: var(--red); }
+.pg-sw.pg-weekday { background: var(--slip); }
+
+.pg-card { max-width: 760px; padding: 36px 24px; }
+.pg-card .slip-title { font-size: clamp(22px, 4.5vw, 30px); }
+.pg-body { margin-top: 16px; }
+.pg-p { margin: 8px 0; }
+.pg-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pg-timeline li, .pg-event { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: baseline; }
+.pg-time { font-size: 32px; color: var(--black); }
+.pg-list { margin: 8px 0; padding-left: 20px; display: grid; gap: 4px; }
+.pg-body .stamp { margin: 16px 0 8px 8px; }
+.pg-inter { margin: 20px 0 16px; padding-top: 12px; border-top: 2px dashed var(--black); color: var(--grey); font-size: var(--fs-small); }
+.pg-cal { width: 100%; }
+@media (min-width: 600px) { .pg-cal { width: auto; } .pg-card { padding: 40px 36px; } }

@@ -1,0 +1,62 @@
+/* Модуль «план зала». Только переменные из base.css. */
+.plan { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--gap); align-items: start; margin-top: 28px; }
+.plan-main { min-width: 0; }
+.plan-svg-host { background: var(--slip); border: 3px solid var(--black); padding: 4px; }
+.plan-svg { display: block; width: 100%; height: auto; }
+
+.plan-grid line { stroke: var(--rule); stroke-width: 0.04; }
+.plan-wall { fill: none; stroke: var(--black); stroke-linejoin: miter; stroke-linecap: butt; }
+.plan-furn .f-dark { fill: var(--black); }
+.plan-furn .f-yellow { fill: var(--yellow); stroke: var(--black); stroke-width: 0.06; }
+.plan-furn .f-paper { fill: var(--slip); stroke: var(--black); stroke-width: 0.06; }
+.plan-podium { fill: none; stroke: var(--black); stroke-width: 0.08; }
+
+.plan-zone { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.zone-fill { fill: var(--yellow); fill-opacity: 0.2; stroke: var(--blue); stroke-width: 0.1; stroke-dasharray: 0.35 0.2; transition: fill-opacity .15s; }
+.plan-zone:hover .zone-fill { fill-opacity: 0.4; }
+.plan-zone.is-active .zone-fill { fill-opacity: 0.65; stroke: var(--black); stroke-width: 0.16; stroke-dasharray: none; }
+.zone-focus { fill: none; stroke: none; }
+.plan-zone:focus-visible .zone-focus { stroke: var(--blue); stroke-width: 0.22; stroke-dasharray: none; }
+.stamp-hit { fill: transparent; }
+
+.plan-route { fill: none; stroke: var(--blue); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.plan-arrow-head { fill: var(--blue); }
+
+.plan-stamp circle { fill: var(--slip); stroke: var(--red); stroke-width: 0.2; }
+.plan-stamp text { fill: var(--stamp); font-family: var(--display); font-weight: 700; }
+.plan-stamp.is-active circle { fill: var(--yellow); stroke: var(--black); }
+.plan-label, .plan-dim text, .plan-note { font-family: var(--font); font-weight: 600; fill: var(--black); }
+.plan-note { fill: var(--grey); font-weight: 500; }
+.plan-dim line { stroke: var(--black); stroke-width: 0.07; }
+.dim-bg { fill: var(--slip); }
+
+/* легенда */
+.plan-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.plan-chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.plan-chip b { font-family: var(--display); font-weight: 700; }
+.plan-chip:hover { background: var(--yellow); }
+
+/* карточка */
+.plan-side { position: sticky; top: 88px; }
+.plan-slip { padding-bottom: 28px; }
+.plan-card { min-height: 160px; }
+.plan-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.plan-card-num {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; border: 4px solid var(--red); background: var(--slip);
+  color: var(--stamp); font: 700 26px/36px var(--display); text-align: center;
+}
+.plan-card-head .slip-title { border: 0; padding: 0; margin: 0; font-size: 26px; line-height: 1.1; }
+.plan-card-text { margin: 12px 0 0; }
+.plan-card-img { width: 100%; max-height: 220px; object-fit: cover; margin-top: 14px; border: 2px solid var(--black); }
+.plan-nav { display: flex; gap: 12px; margin-top: 20px; }
+.plan-nav .btn { flex: 1; min-height: 48px; padding: 10px 12px; }
+.plan-nav .btn:disabled { opacity: .4; cursor: default; }
+
+@media (max-width: 899px) {
+  .plan { grid-template-columns: minmax(0, 1fr); }
+  .plan-side { position: static; }
+}
+@media (max-width: 599.98px) {
+  .plan-legend { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 8px; scrollbar-width: thin; }
+  .plan-chip { flex: none; }
+}

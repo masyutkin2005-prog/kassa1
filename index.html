@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Касса №1 — праздник первой зарплаты</title>
+  <meta name="description" content="Учебный проект: pop-up «Касса №1» — праздник первой зарплаты. Симулятор бюджета, план зала, программа, регистрация-демо.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/shield.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/budget.css">
+  <link rel="stylesheet" href="css/plan.css">
+  <link rel="stylesheet" href="css/program.css">
+  <link rel="stylesheet" href="css/register.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+  <p class="disclaimer"><b>Учебный проект</b> студентов РСО-35 (Масюткин Н. В., Мещеряков В. Д.) — не сайт и не материал Т-Банка. Мероприятие придумано для задания, данные никуда не отправляются.</p>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a href="#top" aria-label="Наверх"><img src="img/logo.svg" alt="Т-Банк"></a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#budget">Бюджет</a>
+        <a href="#plan">План зала</a>
+        <a href="#program">Программа</a>
+        <a href="#register">Пропуск</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="star hero-star" viewBox="0 0 100 100" width="120" height="120" aria-hidden="true"><polygon fill="#FF5A36" points="50,0 57.7,31.5 85.4,14.6 68.5,42.3 100,50 68.5,57.7 85.4,85.4 57.7,68.5 50,100 42.3,68.5 14.6,85.4 31.5,57.7 0,50 31.5,42.3 14.6,14.6 42.3,31.5"/></svg>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="plate"><b>№1</b><span>Pop-up · Хлебозавод №9 · 2–16 апреля 2027</span></div>
+          <h1 class="display">Касса №1</h1>
+          <p class="slogan">Получите. Распишитесь. Разберитесь.</p>
+          <p class="lead">Выпускной празднуют все, первую зарплату — никто. Здесь её выдают торжественно: подпись в ведомости, конверт с игровой зарплатой, четыре кассовых окна и чек «Мой первый бюджет» на память.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#budget">Разложить зарплату</a>
+            <a class="btn btn-ghost" href="#register">Получить пропуск</a>
+          </div>
+        </div>
+        <div class="hero-scene" id="hero-scene" role="button" tabindex="0" aria-label="Повторить анимацию подписи">
+          <svg class="hs-bg" viewBox="0 0 100 100" aria-hidden="true">
+            <g transform="rotate(5 50 78)"><rect x="12" y="58" width="76" height="38" fill="var(--kraft)"/><polygon points="12,58 50,80 88,58" fill="var(--kraft-dark)"/><path d="M12 96 L40 74 M88 96 L60 74" fill="none" stroke="var(--kraft-dark)" stroke-width="1"/></g>
+          <g transform="translate(14 17) scale(0.24)"><g class="hs-pop"><polygon class="hs-sway" style="--d:-0.0s" fill="var(--yellow)" points="0,-50 7.7,-18.5 35.4,-35.4 18.5,-7.7 50,0 18.5,7.7 35.4,35.4 7.7,18.5 0,50 -7.7,18.5 -35.4,35.4 -18.5,7.7 -50,0 -18.5,-7.7 -35.4,-35.4 -7.7,-18.5"/></g></g>
+          <g transform="translate(88 90) scale(0.17)"><g class="hs-pop"><polygon class="hs-sway" style="--d:-1.7s" fill="var(--red)" points="0,-50 7.7,-18.5 35.4,-35.4 18.5,-7.7 50,0 18.5,7.7 35.4,35.4 7.7,18.5 0,50 -7.7,18.5 -35.4,35.4 -18.5,7.7 -50,0 -18.5,-7.7 -35.4,-35.4 -7.7,-18.5"/></g></g>
+          <g transform="translate(93 47) scale(0.12)"><g class="hs-pop"><polygon class="hs-sway" style="--d:-3.4s" fill="var(--yellow)" points="0,-50 7.7,-18.5 35.4,-35.4 18.5,-7.7 50,0 18.5,7.7 35.4,35.4 7.7,18.5 0,50 -7.7,18.5 -35.4,35.4 -18.5,7.7 -50,0 -18.5,-7.7 -35.4,-35.4 -7.7,-18.5"/></g></g>
+          <g transform="translate(7 72) scale(0.15)"><g class="hs-pop"><polygon class="hs-sway" style="--d:-5.1s" fill="var(--yellow)" points="0,-50 7.7,-18.5 35.4,-35.4 18.5,-7.7 50,0 18.5,7.7 35.4,35.4 7.7,18.5 0,50 -7.7,18.5 -35.4,35.4 -18.5,7.7 -50,0 -18.5,-7.7 -35.4,-35.4 -7.7,-18.5"/></g></g>
+          <g transform="translate(58 6) scale(0.1)"><g class="hs-pop"><polygon class="hs-sway" style="--d:-6.8s" fill="var(--yellow)" points="0,-50 7.7,-18.5 35.4,-35.4 18.5,-7.7 50,0 18.5,7.7 35.4,35.4 7.7,18.5 0,50 -7.7,18.5 -35.4,35.4 -18.5,7.7 -50,0 -18.5,-7.7 -35.4,-35.4 -7.7,-18.5"/></g></g>
+          </svg>
+          <div class="hs-slipwrap">
+            <div class="slip hs-slip">
+              <p class="slip-title">Ведомость №1 · Касса №1</p>
+              <div class="line"><span>Получатель</span><span class="lead-dots"></span><span class="val" id="hs-name">Сотрудник первого года</span></div>
+              <div class="line"><span>Выдано</span><span class="lead-dots"></span><span class="val">первая зарплата</span></div>
+              <div class="line"><span>Дата</span><span class="lead-dots"></span><span class="val">2 апреля 2027</span></div>
+              <div class="line hs-sig"><span>Подпись</span><span class="hs-sigbox"><svg viewBox="0 0 300 90" aria-hidden="true"><path class="hs-path" d="M14 60 C22 18 34 8 38 30 C41 50 36 64 44 56 C54 44 58 22 64 24 C70 28 60 56 70 58 C80 60 84 34 92 36 C100 38 94 58 106 56 C122 54 128 30 136 34 C144 38 134 60 150 58 C168 56 176 28 186 30 C194 32 186 56 200 56 C220 56 236 40 262 22 C276 14 290 20 282 30 C270 46 230 66 160 70"/></svg></span></div>
+            </div>
+            <div class="stamp hs-stamp"><span>Выдано<small>первая зарплата</small></span></div>
+          </div>
+          <div class="hs-hand" aria-hidden="true"><img src="img/hand.png" alt=""><i class="hs-sleeve"></i><i class="hs-tip"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="budget" aria-labelledby="budget-h">
+      <div class="wrap">
+        <div class="plate"><b>01</b><span>Бухгалтерия жизни</span></div>
+        <h2 class="display" id="budget-h">Разложи первую зарплату</h2>
+        <p class="lead">Выбери сумму, раздели её по четырём окнам и забери свой чек. Деньги игровые — ошибаться можно.</p>
+        <div data-module="budget" id="budget-app"><p class="noscript">Для симулятора нужен JavaScript.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="plan" aria-labelledby="plan-h">
+      <div class="wrap">
+        <div class="plate"><b>02</b><span>Котельная, 380 м²</span></div>
+        <h2 class="display" id="plan-h">Семь зон: гость идёт по кругу</h2>
+        <p class="lead">Нажми на зону на плане — расскажем, что там происходит.</p>
+        <div data-module="plan" id="plan-app"><p class="noscript">Для плана нужен JavaScript.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="program" aria-labelledby="program-h">
+      <div class="wrap">
+        <div class="plate"><b>03</b><span>2–16 апреля 2027</span></div>
+        <h2 class="display" id="program-h">Программа по дням</h2>
+        <p class="lead">Открытие, будни, два «дня зарплаты» и закрытие. Выбери день.</p>
+        <div data-module="program" id="program-app"><p class="noscript">Для программы нужен JavaScript.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="register" aria-labelledby="register-h">
+      <div class="wrap">
+        <div class="plate"><b>04</b><span>Проходная</span></div>
+        <h2 class="display" id="register-h">Получи пропуск сотрудника первого года</h2>
+        <p class="lead">Это демо: имя остаётся в твоём браузере и никуда не отправляется.</p>
+        <div data-module="register" id="register-app"><p class="noscript">Для пропуска нужен JavaScript.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <img src="img/shield.svg" alt="" width="48" height="48">
+      <p><b>Касса №1</b> — учебный проект по дисциплине «Организация работы отделов рекламы, медиа и пресс-служб» (преп. Жадан Р. А.), РСО-35, 2026. Не является сайтом, рекламой или материалом Т-Банка; условия продуктов банка — только на tbank.ru.</p>
+      <p>Хлебозавод №9, Новодмитровская ул., 1, пространство «Котельная» (м. «Дмитровская») — площадка выбрана для проекта, мероприятие не проводится. Изображения пространства — ИИ-визуализации (Figma AI).</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/budget.js" defer></script>
+  <script src="js/plan.js" defer></script>
+  <script src="js/program.js" defer></script>
+  <script src="js/register.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</body>
+</html>

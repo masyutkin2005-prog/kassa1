@@ -1,0 +1,68 @@
+#register-app { margin-top: 28px; max-width: 560px; }
+#register-app .slip { padding: 36px 24px; }
+.reg-form { display: grid; gap: 20px; }
+.reg-form .slip-title, .reg-sign .slip-title { margin: 0; }
+.reg-lbl { font-size: 16px; color: var(--grey); }
+.reg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.reg-form input.is-bad { border-color: var(--stamp); border-width: 3px; }
+.reg-err { margin: 0; color: var(--black); font-weight: 600; font-size: 16px; border-left: 6px solid var(--red); padding-left: 10px; }
+.reg-err:empty { display: none; }
+.reg-note { margin: 0; }
+.reg-form .btn { width: 100%; }
+
+/* подпись */
+.reg-sign { display: grid; gap: 14px; }
+.reg-sign p { margin: 0; }
+.reg-sign-row { display: flex; align-items: flex-end; gap: 12px; padding-top: 30px; }
+.reg-sign-x { font-size: 15px; color: var(--grey); padding-bottom: 6px; }
+.reg-sign-line { flex: 1; min-width: 0; border-bottom: 2px solid var(--black); padding: 0 6px 2px; min-height: 64px; display: flex; align-items: flex-end; overflow: hidden; }
+.reg-ink {
+  display: inline-block; color: var(--ink); font-family: var(--font); font-style: italic; font-weight: 500;
+  font-size: clamp(34px, 9vw, 52px); line-height: 1.1; transform: skewX(-14deg) rotate(-2deg); transform-origin: left bottom;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding-right: 8px;
+}
+.reg-ink.is-writing { animation: reg-write 1.5s steps(24, end) both; }
+@keyframes reg-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* пропуск */
+.reg-pass-box { position: relative; padding: 0 0 0; }
+.reg-card {
+  background: var(--black); color: var(--paper); border-radius: 18px; padding: 24px 22px 22px;
+  display: grid; gap: 14px; box-shadow: 0 10px 0 var(--rule);
+}
+.reg-card-top { display: flex; align-items: center; gap: 14px; padding-right: 150px; }
+.reg-card-top img { flex: none; }
+.reg-card-title { display: grid; line-height: 1.2; }
+.reg-card-title b { font-family: var(--display); text-transform: uppercase; font-size: 28px; color: var(--yellow); }
+.reg-card-title span { font-weight: 600; font-size: 16px; }
+.reg-card-name { color: var(--yellow); font-size: clamp(44px, 12vw, 72px); margin: 14px 0 0; overflow-wrap: anywhere; }
+.reg-card-role { margin: 0; font-size: 20px; font-weight: 500; }
+.reg-card-info { display: grid; gap: 10px; border-top: 2px dashed var(--grey); padding-top: 16px; }
+.reg-card-row { display: grid; gap: 0; }
+.reg-card-row span { font-size: 14px; opacity: .8; }
+.reg-card-row b { font-size: 20px; font-weight: 600; }
+.reg-card-place { margin: 0; color: var(--yellow); font-weight: 600; }
+.reg-qr {
+  border: 3px dashed var(--paper); border-radius: 12px; min-height: 130px; margin-top: 4px;
+  display: grid; place-content: center; text-align: center; gap: 4px; padding: 14px;
+}
+.reg-qr b { font-family: var(--display); font-size: 28px; text-transform: uppercase; font-weight: 700; }
+.reg-qr span { font-size: 16px; }
+.reg-stamp { position: absolute; top: -14px; right: -6px; mix-blend-mode: normal; background: var(--slip); }
+.reg-stamp > span { font-size: 28px; }
+.reg-pass-box.is-new .reg-card { animation: reg-rise .6s ease-out both; }
+.reg-pass-box.is-new .reg-stamp { animation: reg-stamp .45s .5s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes reg-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes reg-stamp { from { opacity: 0; transform: rotate(-6deg) scale(2.2); } to { opacity: 1; transform: rotate(-6deg) scale(1); } }
+
+.reg-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.reg-acts .btn { flex: 1 1 auto; }
+.reg-msg { margin: 10px 0 0; min-height: 1.5em; }
+@media (max-width: 480px) {
+  .reg-acts .btn { width: 100%; }
+  .reg-card-top { padding-right: 0; padding-top: 44px; }
+  .reg-stamp { right: 4px; top: -18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reg-ink.is-writing, .reg-pass-box.is-new .reg-card, .reg-pass-box.is-new .reg-stamp { animation: none !important; }
+}

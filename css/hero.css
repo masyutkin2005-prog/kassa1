@@ -1,0 +1,37 @@
+/* Первый экран: живая сцена «рука подписывает ведомость». Логика — js/hero.js */
+.hero-scene {
+  --kraft: #c9a26b;
+  --kraft-dark: color-mix(in srgb, var(--kraft) 82%, var(--black));
+  position: relative; width: 100%; aspect-ratio: 1; overflow: hidden;
+  container-type: inline-size; isolation: isolate; cursor: pointer;
+  background: var(--paper); border: 3px solid var(--black);
+  -webkit-tap-highlight-color: transparent;
+}
+.hs-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hs-pop, .hs-sway { transform-box: fill-box; transform-origin: center; }
+.hero-scene.is-done .hs-sway { animation: hs-sway 7s ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes hs-sway { from { transform: rotate(-6deg) scale(.97); } to { transform: rotate(6deg) scale(1.03); } }
+
+.hs-slipwrap { position: absolute; left: 9%; top: 13%; width: 70%; transform: rotate(-4deg); }
+.hs-slip { --z: 1.5cqw; padding: 4cqw 3.6cqw 5cqw; font-size: 3.4cqw; line-height: 1.35; }
+.hs-slip .slip-title { font-size: 4.6cqw; padding-bottom: 1.6cqw; margin-bottom: 1.6cqw; border-bottom-width: .5cqw; }
+.hs-slip .line { gap: 1.4cqw; padding: .9cqw 0; }
+.hs-slip .line .lead-dots { border-bottom-width: .6cqw; min-width: 3cqw; }
+.hs-slip .val { color: var(--ink); font-weight: 500; font-size: 3.2cqw; overflow: hidden; text-overflow: ellipsis; max-width: 78%; }
+.hs-sig { margin-top: 2.4cqw; align-items: flex-end; }
+.hs-sigbox { position: relative; flex: 1; height: 6cqw; border-bottom: .45cqw solid var(--black); }
+.hs-sigbox svg { position: absolute; left: 0; bottom: -4.6cqw; width: 100%; aspect-ratio: 300 / 90; overflow: visible; }
+.hs-path { fill: none; stroke: var(--blue); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.hero .hero-scene .hs-stamp {
+  top: auto; position: absolute; right: -3cqw; bottom: -14cqw; border-width: .9cqw; padding: .8cqw; }
+.hs-stamp > span { border-width: .45cqw; padding: .4cqw 3cqw; font-size: 6.4cqw; }
+.hs-stamp small { font-size: 3cqw; }
+
+.hs-hand { position: absolute; left: 0; top: 0; width: 72cqw; aspect-ratio: 1; transform-origin: 24.4% 78.8%;
+  pointer-events: none; will-change: transform; transform: translate(60cqw, 20cqw); }
+.hs-hand img { width: 100%; height: 100%; }
+.hs-sleeve { position: absolute; left: 99.4%; top: 0; width: 90%; height: 100%;
+  background: color-mix(in srgb, var(--black) 86%, var(--paper));
+  clip-path: polygon(0 32.8%, 100% 8.4%, 100% 66.5%, 0 66.5%); }
+.hs-tip { position: absolute; left: 24.4%; top: 78.8%; width: 1px; height: 1px; }

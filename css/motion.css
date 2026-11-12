@@ -1,0 +1,30 @@
+/* Сдержанные анимации сайта в духе «бланк / касса». Классы ставит js/motion.js,
+   без JS и при prefers-reduced-motion всё остаётся статичным и видимым. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-star { animation: m-spin 48s linear infinite; }
+  @keyframes m-spin { to { transform: rotate(360deg); } }
+
+  .btn { transition: transform .08s ease-out, background-color .15s; }
+  .btn:active { transform: translateY(2px); }
+
+  /* плашка раздела, заголовок, лид */
+  .m-pre.plate { opacity: 0; transform: translateX(-48px); }
+  .m-pre.m-head { opacity: 0; transform: translateY(16px); }
+  .m-pre.plate.m-in, .m-pre.m-head.m-in { opacity: 1; transform: none;
+    transition: opacity .6s ease-out var(--md, 0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--md, 0s); }
+
+  /* лента из кассы */
+  .m-pre.slip { clip-path: inset(0 0 calc(100% - 2px) 0); } /* 2px видны, чтобы IntersectionObserver видел ленту */
+  .m-pre.slip.m-in { clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(.3,.7,.2,1); }
+  .slip.m-done { clip-path: none; }
+
+  /* штамп ставится: свойство scale не трогает повороты штампов */
+  .m-pre.stamp { opacity: 0; scale: 1.6; }
+  .m-pre.stamp.m-in { animation: m-stamp .5s cubic-bezier(.5,0,.8,.4) both; }
+  @keyframes m-stamp {
+    0% { opacity: 0; scale: 1.6; }
+    55% { opacity: 1; scale: .94; }
+    75% { opacity: 1; scale: 1.04; }
+    100% { opacity: 1; scale: 1; }
+  }
+}
